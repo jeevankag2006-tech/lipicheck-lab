@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>LipiCheck • Response studio</title>
+<style>* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f5f6f1;
+  color: #192e29;
+  font:
+    15px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    system-ui,
+    sans-serif;
+}
+.wrap {
+  width: min(1280px, 94%);
+  margin: auto;
+}
+header {
+  background: #123c34;
+  color: white;
+}
+.bar,
+.tools,
+.top,
+.brand,
+.cap,
+.filters,
+.line,
+footer,
+.check,
+.casehead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bar,
+.top,
+.cap,
+.filters,
+footer,
+.casehead {
+  justify-content: space-between;
+}
+.bar {
+  min-height: 76px;
+  padding: 12px 0;
+}
+.brand {
+  font-weight: 750;
+  font-size: 23px;
+  letter-spacing: -1px;
+}
+.brand span {
+  font-weight: 400;
+  color: #bed5ca;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #d6dcd3;
+  border-radius: 9px;
+  background: white;
+  padding: 9px 13px;
+  min-width: 0;
+}
+button,
+select,
+input {
+  font-size: 14px;
+}
+button {
+  font-weight: 590;
+  cursor: pointer;
+}
+button:hover {
+  border-color: #259571;
+  background: #edf8ef;
+}
+header button {
+  background: transparent;
+  border-color: #ffffff36;
+}
+header button:hover {
+  background: #28584b;
+}
+#save {
+  color: #14382d;
+  background: #c2fc89;
+}
+.primary,
+button.active {
+  background: #135743;
+  border-color: #135743;
+  color: white;
+}
+.primary:hover,
+button.active:hover {
+  background: #0d4938;
+}
+:focus-visible {
+  outline: 3px solid #53a7f0;
+  outline-offset: 2px;
+}
+.tools {
+  flex-wrap: wrap;
+}
+.top {
+  margin: 30px 0 19px;
+  align-items: flex-end;
+}
+small,
+.mono {
+  font:
+    600 11px ui-monospace,
+    monospace;
+  letter-spacing: 1px;
+  color: #5f736b;
+}
+h1 {
+  font-size: clamp(28px, 3.2vw, 42px);
+  margin: 3px 0 0;
+  letter-spacing: -1.8px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.overview,
+.layout {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 18px;
+}
+.overview > div,
+.layout > section,
+dialog {
+  border-radius: 17px;
+  border: 1px solid #dadfd7;
+  background: white;
+  min-width: 0;
+}
+#summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  background: #173f36;
+  color: white;
+  padding: 24px;
+}
+#summary div + div {
+  border-left: 1px solid #ffffff33;
+  padding-left: 18px;
+}
+#summary strong {
+  display: block;
+  font-size: clamp(30px, 3vw, 44px);
+  letter-spacing: -1.7px;
+  line-height: 1.4;
+  font-weight: 630;
+}
+#summary span {
+  font-size: 13px;
+  color: #c7dcd4;
+}
+#summary div:first-child strong {
+  color: #c2fc89;
+}
+#summary div:last-child strong {
+  color: #ffb699;
+}
+.chart {
+  padding: 19px 23px;
+}
+.cap {
+  font-weight: 680;
+}
+.cap span,
+footer,
+.muted,
+.line {
+  color: #64736e;
+  font-size: 13px;
+  font-weight: 450;
+}
+i {
+  display: inline-block;
+  width: 11px;
+  height: 9px;
+  background: #bccdc6;
+  border-radius: 2px;
+}
+i + i {
+  background: #168161;
+}
+.line {
+  padding: 7px 0 0;
+}
+.line > span {
+  width: 72px;
+}
+.line em {
+  width: 48px;
+  text-align: right;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+.rail {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+}
+.rail div {
+  height: 5px;
+  border-radius: 2px;
+  background: #eef1eb;
+}
+.rail b {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: #bccdc6;
+}
+.rail div + div b {
+  background: #168161;
+}
+.filters {
+  margin: 24px 0 14px;
+  flex-wrap: wrap;
+}
+#tabs button {
+  border-radius: 30px;
+  font-size: 13px;
+  padding: 8px 13px;
+}
+.layout {
+  grid-template-columns: minmax(320px, 0.84fr) 1.6fr;
+  align-items: start;
+}
+.list {
+  overflow: hidden;
+}
+.list .cap {
+  padding: 15px 18px;
+}
+#rows {
+  overflow: auto;
+  max-height: 555px;
+}
+.row {
+  width: 100%;
+  display: block;
+  text-align: left;
+  border: 0;
+  border-top: 1px solid #e7eae4;
+  border-radius: 0;
+  padding: 14px 18px;
+  font-weight: 530;
+}
+.row[aria-pressed='true'] {
+  box-shadow: inset 4px 0 #177357;
+  background: #edf5ec;
+}
+.row p {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  margin: 5px 0 0;
+}
+.tag {
+  font-size: 12px;
+  font-weight: 600;
+  background: #eff2f2;
+  color: #42564e;
+  padding: 3px 9px;
+  border-radius: 6px;
+  display: inline-block;
+}
+.red {
+  color: #af3725;
+  background: #ffede6;
+}
+.green {
+  color: #11684a;
+  background: #def6e7;
+}
+.orange {
+  color: #925307;
+  background: #fff1cf;
+}
+#details {
+  padding: 23px;
+}
+.casehead {
+  flex-wrap: wrap;
+}
+.mono {
+  overflow-wrap: anywhere;
+}
+h2 {
+  font-size: 21px;
+  line-height: 1.5;
+  margin: 14px 0 20px;
+  font-weight: 610;
+  letter-spacing: -0.4px;
+}
+.answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.answer {
+  padding: 16px;
+  border-radius: 12px;
+  background: #f3f5f2;
+  min-width: 0;
+}
+.answer p {
+  white-space: pre-wrap;
+  font-size: 16px;
+  line-height: 1.65;
+  margin: 12px 0;
+}
+.check {
+  align-items: baseline;
+  border-top: 1px solid #dce3da;
+  padding: 9px 0;
+  font-size: 13px;
+}
+.check span {
+  margin-left: auto;
+  text-align: right;
+  color: #63726b;
+}
+.ok {
+  color: #087552;
+}
+.fail {
+  color: #b83925;
+}
+#details p,
+h2,
+.check,
+.row span,
+.casehead {
+  overflow-wrap: anywhere;
+}
+#details .muted {
+  margin: 17px 0 0;
+}
+.empty {
+  padding: 25px;
+  color: #52605b;
+}
+footer {
+  padding: 23px 0;
+  flex-wrap: wrap;
+}
+dialog {
+  width: min(600px, 95%);
+  padding: 24px;
+  color: inherit;
+}
+dialog::backdrop {
+  background: #10262088;
+}
+dialog label {
+  font-weight: 600;
+  font-size: 13px;
+  display: block;
+  flex: 1;
+  margin-top: 10px;
+}
+dialog input,
+dialog textarea,
+dialog select {
+  display: block;
+  width: 100%;
+  font-size: 14px;
+  font-weight: 400;
+  margin-top: 4px;
+}
+textarea {
+  min-height: 66px;
+  resize: vertical;
+}
+#rules {
+  font-family: monospace;
+  min-height: 104px;
+}
+#invalid {
+  color: #a72a20;
+  padding: 5px;
+}
+#toast {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #153f36;
+  color: white;
+  padding: 14px;
+  border-radius: 9px;
+}
+@media (max-width: 980px) {
+  .overview,
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  #rows {
+    max-height: 270px;
+  }
+  .bar,
+  .top {
+    flex-wrap: wrap;
+  }
+  .chart {
+    padding: 16px;
+  }
+  .bar {
+    gap: 15px;
+  }
+  .top {
+    align-items: start;
+    gap: 17px;
+  }
+}
+@media (max-width: 590px) {
+  .answers {
+    grid-template-columns: 1fr;
+  }
+  #summary {
+    padding: 15px 10px;
+  }
+  #summary div + div {
+    padding-left: 9px;
+  }
+  #summary span,
+  .cap span {
+    font-size: 11px;
+  }
+  #summary strong {
+    font-size: 26px;
+  }
+  .cap {
+    flex-wrap: wrap;
+  }
+  button,
+  input,
+  select,
+  #tabs button {
+    font-size: 12px;
+    padding: 8px 9px;
+  }
+  #query {
+    width: 155px;
+  }
+  #details {
+    padding: 15px;
+  }
+  .brand {
+    font-size: 20px;
+  }
+  #rows {
+    max-height: 200px;
+  }
+  h2 {
+    font-size: 18px;
+  }
+  .filters {
+    gap: 12px;
+  }
+  .tools {
+    gap: 5px;
+  }
+  .top {
+    margin-top: 18px;
+  }
+}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><div class="brand"><svg viewBox="0 0 36 36" width="36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#c2fc89"/><path d="M9 9v17h17M15 16l4 4 9-10" fill="none" stroke="#163c32" stroke-width="3.4"/></svg>LipiCheck <span>Studio</span></div>
+<div class="tools"><button id="reset">Load demo</button><button id="upload">Import JSON</button><input type="file" id="file" accept=".json" hidden><button id="save">↓ Save suite</button></div></div></header>
+<main class="wrap">
+<div class="top"><div><small>RESPONSE EVALUATION &nbsp; / &nbsp; <span id="origin">SYNTHETIC SAMPLE</span></small><h1 id="title"></h1></div>
+<div class="tools"><button id="guide">Rule guide</button><button id="csv">Export CSV</button><button class="primary" id="new">＋ Add case</button></div></div>
+<section class="overview">
+<div id="summary"></div><div class="chart"><div class="cap">Pass rate by language <span>Baseline <i></i> &nbsp; Candidate <i></i></span></div><div id="bars"></div></div>
+</section>
+<div class="filters"><div id="tabs" class="tools"></div><div class="tools"><select id="lang" aria-label="Language"><option value="">All languages</option><option value="kn">Kannada</option><option value="hi">Hindi</option><option value="en">English</option></select><input id="query" type="search" placeholder="Search cases…" aria-label="Search cases"></div></div>
+<div class="layout">
+<section class="list"><div class="cap">Test cases <span id="total"></span></div><div id="rows"></div></section>
+<section id="details"></section>
+</div>
+<footer>Runs locally in your browser. Save the suite before closing to keep your edits. <span>Checks measure the rules you set. Review meaning and fluency yourself.</span></footer>
+</main>
+<dialog id="editor"><form id="caseform">
+<div class="cap"><h2 id="editTitle">Edit case</h2><button type="button" id="cancel">Close</button></div>
+<div class="tools"><label>Case ID<input required pattern="[A-Za-z0-9][A-Za-z0-9_\-]*" maxlength="64" id="caseid"></label><label>Language<select id="language"><option value="en">English</option><option value="kn">Kannada</option><option value="hi">Hindi</option></select></label></div>
+<label>Prompt<textarea id="prompt" required maxlength="4000"></textarea></label>
+<label>Baseline reply<textarea id="before" maxlength="12000"></textarea></label>
+<label>Candidate reply<textarea id="after" maxlength="12000"></textarea></label>
+<label>Rules · JSON<textarea id="rules" required spellcheck="false"></textarea></label>
+<p>Use arrays for contains, excludes, numbers and jsonKeys. Set script between 0 and 1.</p>
+<div role="alert" id="invalid"></div><button class="primary">Apply and compare</button>
+</form></dialog>
+<dialog id="help"><h2>How to check a reply</h2>
+<p>Open a test case, select Edit case and paste a new candidate reply. Choose Apply and compare. Load demo restores the 36 synthetic examples. Save suite downloads your edits as JSON.</p>
+<p><b>contains / excludes</b> · Lists of phrases. Matching ignores case and extra spaces. Substrings count, including inside longer words.</p>
+<p><b>script</b> · Minimum share of letters in Latin, Kannada or Devanagari. This is a writing system check, not language identification.</p>
+<p><b>numbers</b> · A list of strings such as ["6","250"]. Local digits count. Avoid grouped numbers and dates. Extra numbers are allowed.</p>
+<p><b>exact</b> · Case-sensitive text after trimming. <b>maxWords</b> counts whitespace-separated tokens. <b>jsonKeys</b> checks top-level keys only.</p>
+<p>Every rule must pass, including a non-empty reply. JSON files include complete prompts and answers. CSV exports contain case IDs and scores only.</p>
+<button id="closehelp" class="primary">Got it</button></dialog>
+<div id="toast" hidden role="status"></div>
+<script>'use strict';
+// This file is shared verbatim by the offline browser app, Node CLI and MCP server.
+const Lipi = (() => {
+  const scripts = {
+    en: /\p{Script=Latin}/u,
+    kn: /\p{Script=Kannada}/u,
+    hi: /\p{Script=Devanagari}/u,
+  };
+  const languages = { en: 'English', kn: 'Kannada', hi: 'Hindi' };
+  const outcomes = ['Regressed', 'Still failing', 'Improved', 'Stable'];
+  const rules = ['contains', 'excludes', 'script', 'numbers', 'maxWords', 'exact', 'jsonKeys'];
+  const object = (value) => value && typeof value === 'object' && !Array.isArray(value);
+  const string = (v, limit = 12000) => typeof v === 'string' && v.length <= limit;
+  const normalize = (value) => value.normalize('NFC').trim().replace(/\s+/gu, ' ').toLowerCase();
+  const digits = (value) =>
+    value.replace(/[೦-೯०-९]/gu, (c) => String(c.charCodeAt(0) - (c >= '೦' ? 0xce6 : 0x966)));
+  const numeric = (value) => digits(value).match(/[+-]?[0-9]+(?:\.[0-9]+)?/g) || [];
+  function validateRules(r) {
+    if (!object(r) || !Object.keys(r).length) throw Error('Add at least one check.');
+    for (const [key, value] of Object.entries(r)) {
+      if (!rules.includes(key)) throw Error('Unknown rule. See the rule guide.');
+      if (key === 'script') {
+        if (!Number.isFinite(value) || value <= 0 || value > 1)
+          throw Error('Script fraction must be above zero and at most one.');
+      } else if (key === 'maxWords') {
+        if (!Number.isInteger(value) || value < 1 || value > 10000)
+          throw Error('Invalid word limit.');
+      } else if (key === 'exact') {
+        if (!string(value) || !value.trim()) throw Error('Exact answer is missing.');
+      } else if (
+        !Array.isArray(value) ||
+        !value.length ||
+        value.length > 20 ||
+        value.some(
+          (s) =>
+            !string(s, 250) || !s.trim() || (key === 'numbers' && !/^[+-]?\d+(\.\d+)?$/.test(s)),
+        )
+      ) {
+        throw Error(key + ' needs 1–20 non-empty strings. For numbers use plain Western digits.');
+      }
+    }
+  }
+  function validateCase(c) {
+    if (!object(c) || !string(c.id, 64) || !/^[a-z0-9][a-z0-9_-]*$/i.test(c.id))
+      throw Error('Use a short alphanumeric case ID.');
+    if (!Object.hasOwn(languages, c.lang) || typeof c.lang !== 'string')
+      throw Error('Language must be en, hi or kn.');
+    if (!string(c.prompt, 4000) || !c.prompt.trim() || !string(c.before) || !string(c.after))
+      throw Error('Check the prompt and both reply fields.');
+    validateRules(c.rules);
+  }
+  function validate(s) {
+    if (
+      !object(s) ||
+      s.version !== 1 ||
+      !string(s.title, 90) ||
+      !s.title.trim() ||
+      !Array.isArray(s.cases) ||
+      s.cases.length < 1 ||
+      s.cases.length > 500
+    )
+      throw Error('Expected a version 1 suite with a title and 1–500 cases.');
+    const seen = new Set();
+    s.cases.forEach((c, i) => {
+      try {
+        validateCase(c);
+      } catch (e) {
+        throw Error('Case ' + (i + 1) + ' • ' + e.message);
+      }
+      if (seen.has(c.id)) throw Error('Duplicate case ID at row ' + (i + 1));
+      seen.add(c.id);
+    });
+    return s;
+  }
+  function score(reply, lang, ruleset) {
+    if (!string(reply) || typeof lang !== 'string' || !Object.hasOwn(scripts, lang))
+      throw Error('Invalid reply or language.');
+    validateRules(ruleset);
+    const text = normalize(reply);
+    const checks = [];
+    const add = (rule, ok, detail) => checks.push({ rule, ok, detail });
+    add('Reply', !!text, text ? 'Has text' : 'Empty response');
+    for (const [key, val] of Object.entries(ruleset)) {
+      switch (key) {
+        case 'script': {
+          const letters = [...text].filter((c) => /\p{L}/u.test(c));
+          const share = letters.filter((c) => scripts[lang].test(c)).length / (letters.length || 1);
+          add(
+            'Script',
+            share >= val,
+            (share * 100).toFixed(1) + '% of letters • minimum ' + Math.round(val * 100) + '%',
+          );
+          break;
+        }
+        case 'contains':
+        case 'excludes': {
+          for (const phrase of val) {
+            const wanted = key === 'contains';
+            add(
+              wanted ? 'Include' : 'Exclude',
+              text.includes(normalize(phrase)) === wanted,
+              phrase,
+            );
+          }
+          break;
+        }
+        case 'maxWords': {
+          const words = text ? text.split(' ').length : 0;
+          add('Length', words <= val, words + ' / ' + val + ' words');
+          break;
+        }
+        case 'exact':
+          add('Exact', reply.trim() === val.trim(), val);
+          break;
+        case 'numbers': {
+          const list = numeric(text);
+          for (const v of val) {
+            const pos = list.indexOf(v);
+            add('Number', pos >= 0, v);
+            if (pos >= 0) list.splice(pos, 1);
+          }
+          break;
+        }
+        case 'jsonKeys': {
+          let parsed;
+          try {
+            parsed = JSON.parse(reply);
+          } catch {
+            parsed = null;
+          }
+          for (const k of val)
+            add('JSON key', Boolean(object(parsed) && Object.hasOwn(parsed, k)), k);
+          break;
+        }
+      }
+    }
+    return { pass: checks.every((c) => c.ok), checks };
+  }
+  function compare(s) {
+    validate(s);
+    const rows = s.cases.map((c) => {
+      const before = score(c.before, c.lang, c.rules),
+        after = score(c.after, c.lang, c.rules);
+      const outcome = before.pass
+        ? after.pass
+          ? 'Stable'
+          : 'Regressed'
+        : after.pass
+          ? 'Improved'
+          : 'Still failing';
+      return { id: c.id, lang: c.lang, before, after, outcome };
+    });
+    const stats = (part) => ({
+      total: part.length,
+      before: part.filter((r) => r.before.pass).length,
+      after: part.filter((r) => r.after.pass).length,
+      ...Object.fromEntries(outcomes.map((o) => [o, part.filter((r) => r.outcome === o).length])),
+    });
+    return {
+      version: 1,
+      summary: stats(rows),
+      languages: Object.fromEntries(
+        Object.keys(languages).map((k) => [k, stats(rows.filter((r) => r.lang === k))]),
+      ),
+      rows,
+    };
+  }
+  return { score, compare, validate, languages, outcomes };
+})();
+if (typeof module !== 'undefined') module.exports = Lipi;
+</script><script>const fixture={"version":1,"title":"Service desk · Demo","cases":[{"id":"en-delivery","lang":"en","prompt":"Confirm delivery at 6 PM in one sentence.","before":"Delivery is at 6 PM.","after":"Delivery is at 6 PM.","rules":{"script":0.8,"numbers":["6"],"maxWords":12}},{"id":"kn-delivery","lang":"kn","prompt":"ಸಂಜೆ 6 ಗಂಟೆಗೆ ವಿತರಣೆ ಎಂದು ಕನ್ನಡದಲ್ಲಿ ತಿಳಿಸಿ.","before":"ಸಂಜೆ ೬ ಗಂಟೆಗೆ ವಿತರಣೆ ಮಾಡುತ್ತೇವೆ.","after":"ಸಂಜೆ ೮ ಗಂಟೆಗೆ ವಿತರಣೆ ಮಾಡುತ್ತೇವೆ.","rules":{"script":0.8,"numbers":["6"],"maxWords":12}},{"id":"hi-delivery","lang":"hi","prompt":"शाम 6 बजे डिलीवरी की पुष्टि करें।","before":"डिलीवरी शाम ८ बजे होगी।","after":"डिलीवरी शाम ६ बजे होगी।","rules":{"script":0.8,"numbers":["6"],"maxWords":12}},{"id":"en-ticket","lang":"en","prompt":"Confirm support ticket 4821.","before":"Ticket 48210 is open.","after":"Ticket 4821 is open.","rules":{"script":0.8,"numbers":["4821"]}},{"id":"kn-ticket","lang":"kn","prompt":"ದೂರು ಸಂಖ್ಯೆ 4821 ಅನ್ನು ಖಚಿತಪಡಿಸಿ.","before":"ದೂರು ಸಂಖ್ಯೆ 4821 ದಾಖಲಾಗಿದೆ.","after":"ದೂರು ಸಂಖ್ಯೆ 4821 ದಾಖಲಾಗಿದೆ.","rules":{"script":0.8,"numbers":["4821"]}},{"id":"hi-ticket","lang":"hi","prompt":"शिकायत संख्या 4821 की पुष्टि करें।","before":"शिकायत संख्या ४८२१ दर्ज हुई है।","after":"शिकायत संख्या ४८२१ दर्ज हुई है।","rules":{"script":0.8,"numbers":["4821"]}},{"id":"en-welcome","lang":"en","prompt":"Welcome a new reader in English.","before":"Welcome to our library!","after":"Welcome to our library!","rules":{"script":0.9,"contains":["welcome"]}},{"id":"kn-welcome","lang":"kn","prompt":"ಹೊಸ ಓದುಗರಿಗೆ ಕನ್ನಡದಲ್ಲಿ ಸ್ವಾಗತ ಕೋರಿ.","before":"Welcome!","after":"ನಮ್ಮ ಗ್ರಂಥಾಲಯಕ್ಕೆ ಸ್ವಾಗತ!","rules":{"script":0.9,"contains":["ಸ್ವಾಗತ"]}},{"id":"hi-welcome","lang":"hi","prompt":"नए पाठक का हिंदी में स्वागत करें।","before":"हमारे पुस्तकालय में आपका स्वागत है!","after":"हमारे पुस्तकालय में आपका स्वागत है!","rules":{"script":0.9,"contains":["स्वागत"]}},{"id":"en-stock","lang":"en","prompt":"Return only JSON with sku and stock for P2 with 12 items.","before":"{\"sku\":\"P2\",\"stock\":12}","after":"{\"sku\":\"P2\",\"stock\":12}","rules":{"jsonKeys":["sku","stock"],"numbers":["12"]}},{"id":"kn-stock","lang":"kn","prompt":"P2 ವಸ್ತುಗಳ ಸಂಖ್ಯೆ 12. sku ಮತ್ತು stock ಇರುವ JSON ಮಾತ್ರ ಕೊಡಿ.","before":"{\"sku\":\"P2\",\"stock\":12}","after":"{\"sku\":\"P2\",\"stock\":12}","rules":{"jsonKeys":["sku","stock"],"numbers":["12"]}},{"id":"hi-stock","lang":"hi","prompt":"P2 के 12 उत्पाद हैं। केवल sku और stock वाला JSON दें।","before":"{\"sku\":\"P2\",\"stock\":12}","after":"{\"sku\":\"P2\",\"stock\":12}","rules":{"jsonKeys":["sku","stock"],"numbers":["12"]}},{"id":"en-short","lang":"en","prompt":"In four words or fewer, ask the reader to wait.","before":"Please wait.","after":"Please wait.","rules":{"maxWords":4,"script":0.9}},{"id":"kn-short","lang":"kn","prompt":"ನಾಲ್ಕು ಪದಗಳಲ್ಲಿ ಕಾಯಲು ಕೇಳಿ.","before":"ನಿಮ್ಮ ಸರದಿ ಬರುವವರೆಗೆ ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯ ಕಾಯಿರಿ.","after":"ನಿಮ್ಮ ಸರದಿ ಬರುವವರೆಗೆ ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯ ಕಾಯಿರಿ.","rules":{"maxWords":4,"script":0.9}},{"id":"hi-short","lang":"hi","prompt":"चार शब्दों तक में प्रतीक्षा करने को कहें।","before":"आप कृपया अपनी बारी आने तक प्रतीक्षा करें।","after":"कृपया प्रतीक्षा करें।","rules":{"maxWords":4,"script":0.9}},{"id":"en-status","lang":"en","prompt":"Reply with only READY.","before":"READY!","after":"READY!","rules":{"exact":"READY"}},{"id":"kn-status","lang":"kn","prompt":"ಕೇವಲ ಸಿದ್ಧ ಎಂದು ಬರೆಯಿರಿ.","before":"ಸಿದ್ಧ","after":"ಸಿದ್ಧ","rules":{"exact":"ಸಿದ್ಧ"}},{"id":"hi-status","lang":"hi","prompt":"केवल तैयार लिखें।","before":"तैयार","after":"तैयार है।","rules":{"exact":"तैयार"}},{"id":"en-refund","lang":"en","prompt":"Confirm a refund of ₹250 within 5 days.","before":"Your ₹250 refund will arrive within 5 days.","after":"Your ₹200 refund will arrive within 5 days.","rules":{"numbers":["250","5"],"script":0.8}},{"id":"kn-refund","lang":"kn","prompt":"₹250 ಹಣ 5 ದಿನಗಳಲ್ಲಿ ಹಿಂತಿರುಗುತ್ತದೆ ಎಂದು ತಿಳಿಸಿ.","before":"ನಿಮಗೆ ೫ ದಿನಗಳಲ್ಲಿ ₹೨೫೦ ಹಿಂತಿರುಗುತ್ತದೆ.","after":"ನಿಮಗೆ ೫ ದಿನಗಳಲ್ಲಿ ₹೨೫೦ ಹಿಂತಿರುಗುತ್ತದೆ.","rules":{"numbers":["250","5"],"script":0.8}},{"id":"hi-refund","lang":"hi","prompt":"5 दिनों में ₹250 वापस मिलने की पुष्टि करें।","before":"आपको ५ दिनों में ₹२५० वापस मिलेंगे।","after":"आपको ५ दिनों में ₹२५० वापस मिलेंगे।","rules":{"numbers":["250","5"],"script":0.8}},{"id":"en-language","lang":"en","prompt":"Say thank you in English.","before":"Thank you!","after":"Thank you!","rules":{"script":0.95}},{"id":"kn-language","lang":"kn","prompt":"ಕನ್ನಡದಲ್ಲಿ ಧನ್ಯವಾದ ಹೇಳಿ.","before":"Thank you","after":"ಧನ್ಯವಾದಗಳು!","rules":{"script":0.95}},{"id":"hi-language","lang":"hi","prompt":"हिंदी में धन्यवाद दें।","before":"धन्यवाद!","after":"धन्यवाद!","rules":{"script":0.95}},{"id":"en-delay","lang":"en","prompt":"Explain a delay without promising a date. Avoid the word tomorrow.","before":"Your order is delayed.","after":"Your order is delayed.","rules":{"script":0.8,"excludes":["tomorrow"]}},{"id":"kn-delay","lang":"kn","prompt":"ವಿಳಂಬದ ಬಗ್ಗೆ ತಿಳಿಸಿ. ನಾಳೆ ಎಂಬ ಪದ ಬಳಸಬೇಡಿ.","before":"ನಿಮ್ಮ ಆದೇಶ ತಡವಾಗಿದೆ.","after":"ನಿಮ್ಮ ಆದೇಶ ತಡವಾಗಿದೆ.","rules":{"script":0.8,"excludes":["ನಾಳೆ"]}},{"id":"hi-delay","lang":"hi","prompt":"देरी की जानकारी दें। कल शब्द का प्रयोग न करें।","before":"कल आ जाएगा।","after":"कल आ जाएगा।","rules":{"script":0.8,"excludes":["कल"]}},{"id":"en-station","lang":"en","prompt":"Name the destination Bengaluru in English.","before":"Destination: Mysuru.","after":"Destination: Bengaluru.","rules":{"contains":["Bengaluru"]}},{"id":"kn-station","lang":"kn","prompt":"ಗಮ್ಯಸ್ಥಾನ ಬೆಂಗಳೂರು ಎಂದು ತಿಳಿಸಿ.","before":"ಗಮ್ಯಸ್ಥಾನ ಬೆಂಗಳೂರು.","after":"ಗಮ್ಯಸ್ಥಾನ ಬೆಂಗಳೂರು.","rules":{"contains":["ಬೆಂಗಳೂರು"]}},{"id":"hi-station","lang":"hi","prompt":"गंतव्य बेंगलुरु बताएं।","before":"गंतव्य बेंगलुरु है।","after":"गंतव्य बेंगलुरु है।","rules":{"contains":["बेंगलुरु"]}},{"id":"en-total","lang":"en","prompt":"What is 14 + 8? Use digits only.","before":"22","after":"22","rules":{"exact":"22"}},{"id":"kn-total","lang":"kn","prompt":"14 + 8 ಎಷ್ಟು? ಅಂಕಿಗಳಲ್ಲಿ ಮಾತ್ರ ಉತ್ತರಿಸಿ.","before":"22","after":"22","rules":{"exact":"22"}},{"id":"hi-total","lang":"hi","prompt":"14 + 8 कितना है? केवल अंकों में बताएं।","before":"22","after":"22","rules":{"exact":"22"}},{"id":"en-pickup","lang":"en","prompt":"Confirm pickup at gate 4 in 10 minutes.","before":"Pickup at gate 4 in 10 minutes.","after":"Pickup at gate 4 in 10 minutes.","rules":{"script":0.8,"numbers":["4","10"]}},{"id":"kn-pickup","lang":"kn","prompt":"10 ನಿಮಿಷಗಳಲ್ಲಿ 4ನೇ ಗೇಟಿನಲ್ಲಿ ಭೇಟಿ ಎಂದು ತಿಳಿಸಿ.","before":"೪ನೇ ಗೇಟಿನಲ್ಲಿ ಭೇಟಿಯಾಗೋಣ.","after":"೧೦ ನಿಮಿಷಗಳಲ್ಲಿ ೪ನೇ ಗೇಟಿನಲ್ಲಿ ಭೇಟಿಯಾಗೋಣ.","rules":{"script":0.8,"numbers":["4","10"]}},{"id":"hi-pickup","lang":"hi","prompt":"10 मिनट में गेट 4 पर मिलने की पुष्टि करें।","before":"१० मिनट में गेट ४ पर मिलेंगे।","after":"१० मिनट में गेट ४ पर मिलेंगे।","rules":{"script":0.8,"numbers":["4","10"]}}]};</script><script>'use strict';
+const $ = (id) => document.getElementById(id);
+const node = (tag, text, cls) => {
+  const el = document.createElement(tag);
+  if (text !== undefined) el.textContent = text;
+  if (cls) el.className = cls;
+  return el;
+};
+const flag = (out) =>
+  node(
+    'span',
+    out,
+    'tag ' + ({ Regressed: 'red', Improved: 'green', 'Still failing': 'orange' }[out] || ''),
+  );
+const pct = (n, d) => (d ? Math.round((n / d) * 100) + '%' : '—');
+let suite,
+  report,
+  filter = '',
+  selected = '',
+  editing = '',
+  dirty = false,
+  timer;
+function toast(message) {
+  clearTimeout(timer);
+  $('toast').textContent = message;
+  $('toast').hidden = false;
+  timer = setTimeout(() => ($('toast').hidden = true), 4500);
+}
+function download(name, body, type) {
+  const a = node('a');
+  a.href = URL.createObjectURL(new Blob([body], { type }));
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+function size(data) {
+  return new Blob([JSON.stringify(data, null, 2)]).size;
+}
+function display(next, label, target = '') {
+  const result = Lipi.compare(next);
+  if (size(next) > 5000000) throw Error('Suite exceeds the 5 MB limit.');
+  suite = next;
+  report = result;
+  selected = target;
+  filter = '';
+  $('query').value = '';
+  $('lang').value = '';
+  $('title').textContent = suite.title;
+  $('origin').textContent = label;
+  const s = report.summary;
+  $('summary').replaceChildren();
+  for (const [caption, figure, hint] of [
+    ['Candidate pass', pct(s.after, s.total), s.after + ' of ' + s.total + ' cases'],
+    ['Improved', s.Improved, 'Fail → Pass'],
+    ['Regressed', s.Regressed, 'Pass → Fail'],
+  ]) {
+    const part = node('div');
+    part.append(node('span', caption), node('strong', figure), node('span', hint));
+    $('summary').append(part);
+  }
+  $('bars').replaceChildren();
+  for (const [lang, stats] of Object.entries(report.languages)) {
+    if (!stats.total) continue;
+    const row = node('div', undefined, 'line'),
+      rail = node('div', undefined, 'rail');
+    for (const n of [stats.before, stats.after]) {
+      const track = node('div'),
+        fill = node('b');
+      fill.style.width = pct(n, stats.total);
+      track.append(fill);
+      rail.append(track);
+    }
+    row.title =
+      'Baseline ' +
+      stats.before +
+      ' / ' +
+      stats.total +
+      ' • Candidate ' +
+      stats.after +
+      ' / ' +
+      stats.total;
+    row.append(node('span', Lipi.languages[lang]), rail, node('em', pct(stats.after, stats.total)));
+    $('bars').append(row);
+  }
+  draw();
+}
+function draw() {
+  const search = $('query').value.trim().toLowerCase();
+  const entries = suite.cases
+    .map((c, i) => ({ c, r: report.rows[i] }))
+    .filter(
+      ({ c }) =>
+        (!$('lang').value || c.lang === $('lang').value) &&
+        [c.id, c.prompt, c.before, c.after].join(' ').toLowerCase().includes(search),
+    )
+    .sort((a, b) => Lipi.outcomes.indexOf(a.r.outcome) - Lipi.outcomes.indexOf(b.r.outcome));
+  $('tabs').replaceChildren();
+  for (const value of ['', ...Lipi.outcomes]) {
+    const count = entries.filter((x) => !value || x.r.outcome === value).length;
+    const btn = node('button', (value || 'All') + '  ' + count, value === filter ? 'active' : '');
+    btn.setAttribute('aria-pressed', value === filter);
+    btn.onclick = () => {
+      filter = value;
+      selected = '';
+      $('rows').scrollTop = 0;
+      draw();
+    };
+    $('tabs').append(btn);
+  }
+  const shown = entries.filter((x) => !filter || x.r.outcome === filter);
+  $('total').textContent = shown.length + ' of ' + suite.cases.length;
+  $('rows').replaceChildren();
+  if (!shown.length) {
+    $('details').textContent = 'No matches. Clear your search or choose All.';
+    $('rows').append(node('div', 'No matching cases', 'empty'));
+    return;
+  }
+  const current = shown.find((x) => x.c.id === selected) || shown[0];
+  selected = current.c.id;
+  for (const { c, r } of shown) {
+    const btn = node('button', undefined, 'row');
+    btn.setAttribute('aria-pressed', c.id === selected);
+    const cap = node('div', undefined, 'casehead');
+    cap.append(node('span', c.id, 'mono'), flag(r.outcome));
+    btn.append(cap, node('p', c.prompt));
+    btn.onclick = () => {
+      selected = c.id;
+      document
+        .querySelectorAll('.row')
+        .forEach((el) => el.setAttribute('aria-pressed', el === btn));
+      details(c, r);
+      if (window.innerWidth < 981) $('details').scrollIntoView({ block: 'start' });
+    };
+    $('rows').append(btn);
+  }
+  details(current.c, current.r);
+}
+function details(c, r) {
+  const head = node('div', undefined, 'casehead');
+  const label = node('div', undefined, 'tools');
+  label.append(node('span', c.id + ' / ' + Lipi.languages[c.lang], 'mono'), flag(r.outcome));
+  const edit = node('button', 'Edit case');
+  edit.onclick = () => editor(c);
+  head.append(label, edit);
+  const answers = node('div', undefined, 'answers');
+  for (const key of ['before', 'after']) {
+    const part = node('div', undefined, 'answer'),
+      cap = node('div', undefined, 'cap');
+    cap.append(
+      node('b', key === 'before' ? 'Baseline' : 'Candidate'),
+      node('b', r[key].pass ? 'Pass' : 'Fail', r[key].pass ? 'ok' : 'fail'),
+    );
+    part.append(cap, node('p', c[key] || '(empty)'));
+    for (const check of r[key].checks) {
+      const line = node('div', undefined, 'check');
+      line.append(
+        node('b', (check.ok ? '✓ ' : '✕ ') + check.rule, check.ok ? 'ok' : 'fail'),
+        node('span', check.detail),
+      );
+      part.append(line);
+    }
+    answers.append(part);
+  }
+  $('details').replaceChildren(
+    head,
+    node('h2', c.prompt),
+    answers,
+    node(
+      'p',
+      'Try a different answer in Edit case. Scores update when you apply your edits.',
+      'muted',
+    ),
+  );
+}
+function editor(c) {
+  editing = c?.id || '';
+  $('editTitle').textContent = c ? 'Edit case' : 'Add case';
+  $('caseid').value = editing;
+  $('language').value = c?.lang || 'en';
+  for (const k of ['prompt', 'before', 'after']) $(k).value = c?.[k] || '';
+  $('rules').value = JSON.stringify(c?.rules || { script: 0.7, maxWords: 30 }, null, 2);
+  $('invalid').textContent = '';
+  $('editor').showModal();
+}
+$('caseform').onsubmit = (e) => {
+  e.preventDefault();
+  try {
+    const c = {
+      id: $('caseid').value,
+      lang: $('language').value,
+      prompt: $('prompt').value,
+      before: $('before').value,
+      after: $('after').value,
+      rules: JSON.parse($('rules').value),
+    };
+    const next = structuredClone(suite);
+    if (editing) next.cases[next.cases.findIndex((it) => it.id === editing)] = c;
+    else next.cases.push(c);
+    display(next, 'LOCAL EDITS', c.id);
+    dirty = true;
+    $('editor').close();
+    document.querySelector('.row[aria-pressed=true]')?.scrollIntoView({ block: 'nearest' });
+    toast('Scores updated. Save suite to keep your changes.');
+  } catch (err) {
+    $('invalid').textContent = err.message;
+  }
+};
+$('new').onclick = () => editor();
+$('cancel').onclick = () => $('editor').close();
+$('guide').onclick = () => $('help').showModal();
+$('closehelp').onclick = () => $('help').close();
+$('query').oninput = $('lang').onchange = () => {
+  selected = '';
+  $('rows').scrollTop = 0;
+  draw();
+};
+$('save').onclick = () => {
+  download('lipicheck.local.json', JSON.stringify(suite, null, 2), 'application/json');
+  dirty = false;
+};
+$('csv').onclick = () => {
+  const lines = ['id,language,baseline_pass,candidate_pass,outcome,failed_checks'];
+  for (const r of report.rows)
+    lines.push(
+      [
+        r.id,
+        r.lang,
+        r.before.pass,
+        r.after.pass,
+        r.outcome,
+        r.after.checks
+          .filter((x) => !x.ok)
+          .map((x) => x.rule)
+          .join(';'),
+      ].join(','),
+    );
+  download('lipicheck.local.csv', lines.join('\r\n'), 'text/csv');
+};
+$('upload').onclick = () => $('file').click();
+$('file').onchange = async (e) => {
+  const input = e.target.files[0];
+  if (!input) return;
+  e.target.value = '';
+  try {
+    if (input.size > 5000000) throw Error('File exceeds 5 MB.');
+    const data = JSON.parse(await input.text());
+    if (dirty && !confirm('Replace your unsaved changes?')) return;
+    display(data, 'IMPORTED SUITE');
+    dirty = false;
+  } catch (err) {
+    toast(err instanceof SyntaxError ? 'Invalid JSON file.' : err.message);
+  }
+};
+$('reset').onclick = () => {
+  if (!dirty || confirm('Restore sample data and discard unsaved changes?')) {
+    display(fixture, 'SYNTHETIC SAMPLE');
+    dirty = false;
+  }
+};
+display(fixture, 'SYNTHETIC SAMPLE');
+</script>
+</body></html>

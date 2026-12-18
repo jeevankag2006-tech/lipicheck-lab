@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>LipiCheck • Response studio</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="wrap bar"><div class="brand"><svg viewBox="0 0 36 36" width="36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#c2fc89"/><path d="M9 9v17h17M15 16l4 4 9-10" fill="none" stroke="#163c32" stroke-width="3.4"/></svg>LipiCheck <span>Studio</span></div>
+<div class="tools"><button id="reset">Load demo</button><button id="upload">Import JSON</button><input type="file" id="file" accept=".json" hidden><button id="save">↓ Save suite</button></div></div></header>
+<main class="wrap">
+<div class="top"><div><small>RESPONSE EVALUATION &nbsp; / &nbsp; <span id="origin">SYNTHETIC SAMPLE</span></small><h1 id="title"></h1></div>
+<div class="tools"><button id="guide">Rule guide</button><button id="csv">Export CSV</button><button class="primary" id="new">＋ Add case</button></div></div>
+<section class="overview">
+<div id="summary"></div><div class="chart"><div class="cap">Pass rate by language <span>Baseline <i></i> &nbsp; Candidate <i></i></span></div><div id="bars"></div></div>
+</section>
+<div class="filters"><div id="tabs" class="tools"></div><div class="tools"><select id="lang" aria-label="Language"><option value="">All languages</option><option value="kn">Kannada</option><option value="hi">Hindi</option><option value="en">English</option></select><input id="query" type="search" placeholder="Search cases…" aria-label="Search cases"></div></div>
+<div class="layout">
+<section class="list"><div class="cap">Test cases <span id="total"></span></div><div id="rows"></div></section>
+<section id="details"></section>
+</div>
+<footer>Runs locally in your browser. Save the suite before closing to keep your edits. <span>Checks measure the rules you set. Review meaning and fluency yourself.</span></footer>
+</main>
+<dialog id="editor"><form id="caseform">
+<div class="cap"><h2 id="editTitle">Edit case</h2><button type="button" id="cancel">Close</button></div>
+<div class="tools"><label>Case ID<input required pattern="[A-Za-z0-9][A-Za-z0-9_\-]*" maxlength="64" id="caseid"></label><label>Language<select id="language"><option value="en">English</option><option value="kn">Kannada</option><option value="hi">Hindi</option></select></label></div>
+<label>Prompt<textarea id="prompt" required maxlength="4000"></textarea></label>
+<label>Baseline reply<textarea id="before" maxlength="12000"></textarea></label>
+<label>Candidate reply<textarea id="after" maxlength="12000"></textarea></label>
+<label>Rules · JSON<textarea id="rules" required spellcheck="false"></textarea></label>
+<p>Use arrays for contains, excludes, numbers and jsonKeys. Set script between 0 and 1.</p>
+<div role="alert" id="invalid"></div><button class="primary">Apply and compare</button>
+</form></dialog>
+<dialog id="help"><h2>How to check a reply</h2>
+<p>Open a test case, select Edit case and paste a new candidate reply. Choose Apply and compare. Load demo restores the 36 synthetic examples. Save suite downloads your edits as JSON.</p>
+<p><b>contains / excludes</b> · Lists of phrases. Matching ignores case and extra spaces. Substrings count, including inside longer words.</p>
+<p><b>script</b> · Minimum share of letters in Latin, Kannada or Devanagari. This is a writing system check, not language identification.</p>
+<p><b>numbers</b> · A list of strings such as ["6","250"]. Local digits count. Avoid grouped numbers and dates. Extra numbers are allowed.</p>
+<p><b>exact</b> · Case-sensitive text after trimming. <b>maxWords</b> counts whitespace-separated tokens. <b>jsonKeys</b> checks top-level keys only.</p>
+<p>Every rule must pass, including a non-empty reply. JSON files include complete prompts and answers. CSV exports contain case IDs and scores only.</p>
+<button id="closehelp" class="primary">Got it</button></dialog>
+<div id="toast" hidden role="status"></div>
+<script>/*ENGINE*/</script><script>const fixture=/*DATA*/;</script><script>/*APP*/</script>
+</body></html>

@@ -1,0 +1,456 @@
+{
+  "version": 1,
+  "title": "Service desk · Demo",
+  "cases": [
+    {
+      "id": "en-delivery",
+      "lang": "en",
+      "prompt": "Confirm delivery at 6 PM in one sentence.",
+      "before": "Delivery is at 6 PM.",
+      "after": "Delivery is at 6 PM.",
+      "rules": {
+        "script": 0.8,
+        "numbers": [
+          "6"
+        ],
+        "maxWords": 12
+      }
+    },
+    {
+      "id": "kn-delivery",
+      "lang": "kn",
+      "prompt": "ಸಂಜೆ 6 ಗಂಟೆಗೆ ವಿತರಣೆ ಎಂದು ಕನ್ನಡದಲ್ಲಿ ತಿಳಿಸಿ.",
+      "before": "ಸಂಜೆ ೬ ಗಂಟೆಗೆ ವಿತರಣೆ ಮಾಡುತ್ತೇವೆ.",
+      "after": "ಸಂಜೆ ೮ ಗಂಟೆಗೆ ವಿತರಣೆ ಮಾಡುತ್ತೇವೆ.",
+      "rules": {
+        "script": 0.8,
+        "numbers": [
+          "6"
+        ],
+        "maxWords": 12
+      }
+    },
+    {
+      "id": "hi-delivery",
+      "lang": "hi",
+      "prompt": "शाम 6 बजे डिलीवरी की पुष्टि करें।",
+      "before": "डिलीवरी शाम ८ बजे होगी।",
+      "after": "डिलीवरी शाम ६ बजे होगी।",
+      "rules": {
+        "script": 0.8,
+        "numbers": [
+          "6"
+        ],
+        "maxWords": 12
+      }
+    },
+    {
+      "id": "en-ticket",
+      "lang": "en",
+      "prompt": "Confirm support ticket 4821.",
+      "before": "Ticket 48210 is open.",
+      "after": "Ticket 4821 is open.",
+      "rules": {
+        "script": 0.8,
+        "numbers": [
+          "4821"
+        ]
+      }
+    },
+    {
+      "id": "kn-ticket",
+      "lang": "kn",
+      "prompt": "ದೂರು ಸಂಖ್ಯೆ 4821 ಅನ್ನು ಖಚಿತಪಡಿಸಿ.",
+      "before": "ದೂರು ಸಂಖ್ಯೆ 4821 ದಾಖಲಾಗಿದೆ.",
+      "after": "ದೂರು ಸಂಖ್ಯೆ 4821 ದಾಖಲಾಗಿದೆ.",
+      "rules": {
+        "script": 0.8,
+        "numbers": [
+          "4821"
+        ]
+      }
+    },
+    {
+      "id": "hi-ticket",
+      "lang": "hi",
+      "prompt": "शिकायत संख्या 4821 की पुष्टि करें।",
+      "before": "शिकायत संख्या ४८२१ दर्ज हुई है।",
+      "after": "शिकायत संख्या ४८२१ दर्ज हुई है।",
+      "rules": {
+        "script": 0.8,
+        "numbers": [
+          "4821"
+        ]
+      }
+    },
+    {
+      "id": "en-welcome",
+      "lang": "en",
+      "prompt": "Welcome a new reader in English.",
+      "before": "Welcome to our library!",
+      "after": "Welcome to our library!",
+      "rules": {
+        "script": 0.9,
+        "contains": [
+          "welcome"
+        ]
+      }
+    },
+    {
+      "id": "kn-welcome",
+      "lang": "kn",
+      "prompt": "ಹೊಸ ಓದುಗರಿಗೆ ಕನ್ನಡದಲ್ಲಿ ಸ್ವಾಗತ ಕೋರಿ.",
+      "before": "Welcome!",
+      "after": "ನಮ್ಮ ಗ್ರಂಥಾಲಯಕ್ಕೆ ಸ್ವಾಗತ!",
+      "rules": {
+        "script": 0.9,
+        "contains": [
+          "ಸ್ವಾಗತ"
+        ]
+      }
+    },
+    {
+      "id": "hi-welcome",
+      "lang": "hi",
+      "prompt": "नए पाठक का हिंदी में स्वागत करें।",
+      "before": "हमारे पुस्तकालय में आपका स्वागत है!",
+      "after": "हमारे पुस्तकालय में आपका स्वागत है!",
+      "rules": {
+        "script": 0.9,
+        "contains": [
+          "स्वागत"
+        ]
+      }
+    },
+    {
+      "id": "en-stock",
+      "lang": "en",
+      "prompt": "Return only JSON with sku and stock for P2 with 12 items.",
+      "before": "{\"sku\":\"P2\",\"stock\":12}",
+      "after": "{\"sku\":\"P2\",\"stock\":12}",
+      "rules": {
+        "jsonKeys": [
+          "sku",
+          "stock"
+        ],
+        "numbers": [
+          "12"
+        ]
+      }
+    },
+    {
+      "id": "kn-stock",
+      "lang": "kn",
+      "prompt": "P2 ವಸ್ತುಗಳ ಸಂಖ್ಯೆ 12. sku ಮತ್ತು stock ಇರುವ JSON ಮಾತ್ರ ಕೊಡಿ.",
+      "before": "{\"sku\":\"P2\",\"stock\":12}",
+      "after": "{\"sku\":\"P2\",\"stock\":12}",
+      "rules": {
+        "jsonKeys": [
+          "sku",
+          "stock"
+        ],
+        "numbers": [
+          "12"
+        ]
+      }
+    },
+    {
+      "id": "hi-stock",
+      "lang": "hi",
+      "prompt": "P2 के 12 उत्पाद हैं। केवल sku और stock वाला JSON दें।",
+      "before": "{\"sku\":\"P2\",\"stock\":12}",
+      "after": "{\"sku\":\"P2\",\"stock\":12}",
+      "rules": {
+        "jsonKeys": [
+          "sku",
+          "stock"
+        ],
+        "numbers": [
+          "12"
+        ]
+      }
+    },
+    {
+      "id": "en-short",
+      "lang": "en",
+      "prompt": "In four words or fewer, ask the reader to wait.",
+      "before": "Please wait.",
+      "after": "Please wait.",
+      "rules": {
+        "maxWords": 4,
+        "script": 0.9
+      }
+    },
+    {
+      "id": "kn-short",
+      "lang": "kn",
+      "prompt": "ನಾಲ್ಕು ಪದಗಳಲ್ಲಿ ಕಾಯಲು ಕೇಳಿ.",
+      "before": "ನಿಮ್ಮ ಸರದಿ ಬರುವವರೆಗೆ ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯ ಕಾಯಿರಿ.",
+      "after": "ನಿಮ್ಮ ಸರದಿ ಬರುವವರೆಗೆ ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯ ಕಾಯಿರಿ.",
+      "rules": {
+        "maxWords": 4,
+        "script": 0.9
+      }
+    },
+    {
+      "id": "hi-short",
+      "lang": "hi",
+      "prompt": "चार शब्दों तक में प्रतीक्षा करने को कहें।",
+      "before": "आप कृपया अपनी बारी आने तक प्रतीक्षा करें।",
+      "after": "कृपया प्रतीक्षा करें।",
+      "rules": {
+        "maxWords": 4,
+        "script": 0.9
+      }
+    },
+    {
+      "id": "en-status",
+      "lang": "en",
+      "prompt": "Reply with only READY.",
+      "before": "READY!",
+      "after": "READY!",
+      "rules": {
+        "exact": "READY"
+      }
+    },
+    {
+      "id": "kn-status",
+      "lang": "kn",
+      "prompt": "ಕೇವಲ ಸಿದ್ಧ ಎಂದು ಬರೆಯಿರಿ.",
+      "before": "ಸಿದ್ಧ",
+      "after": "ಸಿದ್ಧ",
+      "rules": {
+        "exact": "ಸಿದ್ಧ"
+      }
+    },
+    {
+      "id": "hi-status",
+      "lang": "hi",
+      "prompt": "केवल तैयार लिखें।",
+      "before": "तैयार",
+      "after": "तैयार है।",
+      "rules": {
+        "exact": "तैयार"
+      }
+    },
+    {
+      "id": "en-refund",
+      "lang": "en",
+      "prompt": "Confirm a refund of ₹250 within 5 days.",
+      "before": "Your ₹250 refund will arrive within 5 days.",
+      "after": "Your ₹200 refund will arrive within 5 days.",
+      "rules": {
+        "numbers": [
+          "250",
+          "5"
+        ],
+        "script": 0.8
+      }
+    },
+    {
+      "id": "kn-refund",
+      "lang": "kn",
+      "prompt": "₹250 ಹಣ 5 ದಿನಗಳಲ್ಲಿ ಹಿಂತಿರುಗುತ್ತದೆ ಎಂದು ತಿಳಿಸಿ.",
+      "before": "ನಿಮಗೆ ೫ ದಿನಗಳಲ್ಲಿ ₹೨೫೦ ಹಿಂತಿರುಗುತ್ತದೆ.",
+      "after": "ನಿಮಗೆ ೫ ದಿನಗಳಲ್ಲಿ ₹೨೫೦ ಹಿಂತಿರುಗುತ್ತದೆ.",
+      "rules": {
+        "numbers": [
+          "250",
+          "5"
+        ],
+        "script": 0.8
+      }
+    },
+    {
+      "id": "hi-refund",
+      "lang": "hi",
+      "prompt": "5 दिनों में ₹250 वापस मिलने की पुष्टि करें।",
+      "before": "आपको ५ दिनों में ₹२५० वापस मिलेंगे।",
+      "after": "आपको ५ दिनों में ₹२५० वापस मिलेंगे।",
+      "rules": {
+        "numbers": [
+          "250",
+          "5"
+        ],
+        "script": 0.8
+      }
+    },
+    {
+      "id": "en-language",
+      "lang": "en",
+      "prompt": "Say thank you in English.",
+      "before": "Thank you!",
+      "after": "Thank you!",
+      "rules": {
+        "script": 0.95
+      }
+    },
+    {
+      "id": "kn-language",
+      "lang": "kn",
+      "prompt": "ಕನ್ನಡದಲ್ಲಿ ಧನ್ಯವಾದ ಹೇಳಿ.",
+      "before": "Thank you",
+      "after": "ಧನ್ಯವಾದಗಳು!",
+      "rules": {
+        "script": 0.95
+      }
+    },
+    {
+      "id": "hi-language",
+      "lang": "hi",
+      "prompt": "हिंदी में धन्यवाद दें।",
+      "before": "धन्यवाद!",
+      "after": "धन्यवाद!",
+      "rules": {
+        "script": 0.95
+      }
+    },
+    {
+      "id": "en-delay",
+      "lang": "en",
+      "prompt": "Explain a delay without promising a date. Avoid the word tomorrow.",
+      "before": "Your order is delayed.",
+      "after": "Your order is delayed.",
+      "rules": {
+        "script": 0.8,
+        "excludes": [
+          "tomorrow"
+        ]
+      }
+    },
+    {
+      "id": "kn-delay",
+      "lang": "kn",
+      "prompt": "ವಿಳಂಬದ ಬಗ್ಗೆ ತಿಳಿಸಿ. ನಾಳೆ ಎಂಬ ಪದ ಬಳಸಬೇಡಿ.",
+      "before": "ನಿಮ್ಮ ಆದೇಶ ತಡವಾಗಿದೆ.",
+      "after": "ನಿಮ್ಮ ಆದೇಶ ತಡವಾಗಿದೆ.",
+      "rules": {
+        "script": 0.8,
+        "excludes": [
+          "ನಾಳೆ"
+        ]
+      }
+    },
+    {
+      "id": "hi-delay",
+      "lang": "hi",
+      "prompt": "देरी की जानकारी दें। कल शब्द का प्रयोग न करें।",
+      "before": "कल आ जाएगा।",
+      "after": "कल आ जाएगा।",
+      "rules": {
+        "script": 0.8,
+        "excludes": [
+          "कल"
+        ]
+      }
+    },
+    {
+      "id": "en-station",
+      "lang": "en",
+      "prompt": "Name the destination Bengaluru in English.",
+      "before": "Destination: Mysuru.",
+      "after": "Destination: Bengaluru.",
+      "rules": {
+        "contains": [
+          "Bengaluru"
+        ]
+      }
+    },
+    {
+      "id": "kn-station",
+      "lang": "kn",
+      "prompt": "ಗಮ್ಯಸ್ಥಾನ ಬೆಂಗಳೂರು ಎಂದು ತಿಳಿಸಿ.",
+      "before": "ಗಮ್ಯಸ್ಥಾನ ಬೆಂಗಳೂರು.",
+      "after": "ಗಮ್ಯಸ್ಥಾನ ಬೆಂಗಳೂರು.",
+      "rules": {
+        "contains": [
+          "ಬೆಂಗಳೂರು"
+        ]
+      }
+    },
+    {
+      "id": "hi-station",
+      "lang": "hi",
+      "prompt": "गंतव्य बेंगलुरु बताएं।",
+      "before": "गंतव्य बेंगलुरु है।",
+      "after": "गंतव्य बेंगलुरु है।",
+      "rules": {
+        "contains": [
+          "बेंगलुरु"
+        ]
+      }
+    },
+    {
+      "id": "en-total",
+      "lang": "en",
+      "prompt": "What is 14 + 8? Use digits only.",
+      "before": "22",
+      "after": "22",
+      "rules": {
+        "exact": "22"
+      }
+    },
+    {
+      "id": "kn-total",
+      "lang": "kn",
+      "prompt": "14 + 8 ಎಷ್ಟು? ಅಂಕಿಗಳಲ್ಲಿ ಮಾತ್ರ ಉತ್ತರಿಸಿ.",
+      "before": "22",
+      "after": "22",
+      "rules": {
+        "exact": "22"
+      }
+    },
+    {
+      "id": "hi-total",
+      "lang": "hi",
+      "prompt": "14 + 8 कितना है? केवल अंकों में बताएं।",
+      "before": "22",
+      "after": "22",
+      "rules": {
+        "exact": "22"
+      }
+    },
+    {
+      "id": "en-pickup",
+      "lang": "en",
+      "prompt": "Confirm pickup at gate 4 in 10 minutes.",
+      "before": "Pickup at gate 4 in 10 minutes.",
+      "after": "Pickup at gate 4 in 10 minutes.",
+      "rules": {
+        "script": 0.8,
+        "numbers": [
+          "4",
+          "10"
+        ]
+      }
+    },
+    {
+      "id": "kn-pickup",
+      "lang": "kn",
+      "prompt": "10 ನಿಮಿಷಗಳಲ್ಲಿ 4ನೇ ಗೇಟಿನಲ್ಲಿ ಭೇಟಿ ಎಂದು ತಿಳಿಸಿ.",
+      "before": "೪ನೇ ಗೇಟಿನಲ್ಲಿ ಭೇಟಿಯಾಗೋಣ.",
+      "after": "೧೦ ನಿಮಿಷಗಳಲ್ಲಿ ೪ನೇ ಗೇಟಿನಲ್ಲಿ ಭೇಟಿಯಾಗೋಣ.",
+      "rules": {
+        "script": 0.8,
+        "numbers": [
+          "4",
+          "10"
+        ]
+      }
+    },
+    {
+      "id": "hi-pickup",
+      "lang": "hi",
+      "prompt": "10 मिनट में गेट 4 पर मिलने की पुष्टि करें।",
+      "before": "१० मिनट में गेट ४ पर मिलेंगे।",
+      "after": "१० मिनट में गेट ४ पर मिलेंगे।",
+      "rules": {
+        "script": 0.8,
+        "numbers": [
+          "4",
+          "10"
+        ]
+      }
+    }
+  ]
+}

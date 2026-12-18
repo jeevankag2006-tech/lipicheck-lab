@@ -1,0 +1,18 @@
+name: LipiCheck comparison
+description: Measure changes in saved multilingual replies without API access
+inputs:
+  suite:
+    description: A checked-in LipiCheck suite
+    required: true
+  gate:
+    description: Fail for new failures (new), all failures (any) or report only (none)
+    default: new
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        SUITE: ${{ inputs.suite }}
+        GATE: ${{ inputs.gate }}
+      run: |
+        node "$GITHUB_ACTION_PATH/src/cli.js" check "$SUITE" --format md --gate "$GATE" >> "$GITHUB_STEP_SUMMARY"

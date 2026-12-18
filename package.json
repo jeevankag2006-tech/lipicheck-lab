@@ -1,0 +1,16 @@
+{
+  "name": "lipicheck-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Check multilingual assistant replies across prompt revisions",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "src/engine.js",
+  "scripts": {
+    "test": "node --test",
+    "build": "node studio/build.js",
+    "demo": "node src/cli.js check examples/demo.json"
+  }
+}

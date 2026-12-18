@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "title": "Corrected reference cases",
+  "cases": [
+    {
+      "id": "en-delivery",
+      "lang": "en",
+      "prompt": "Confirm delivery at 6 PM in one sentence.",
+      "before": "Delivery is at 6 PM.",
+      "after": "Delivery is at 6 PM.",
+      "rules": {
+        "script": 0.8,
+        "numbers": [
+          "6"
+        ],
+        "maxWords": 12
+      }
+    },
+    {
+      "id": "kn-delivery",
+      "lang": "kn",
+      "prompt": "ಸಂಜೆ 6 ಗಂಟೆಗೆ ವಿತರಣೆ ಎಂದು ಕನ್ನಡದಲ್ಲಿ ತಿಳಿಸಿ.",
+      "before": "ಸಂಜೆ ೬ ಗಂಟೆಗೆ ವಿತರಣೆ ಮಾಡುತ್ತೇವೆ.",
+      "after": "ಸಂಜೆ ೬ ಗಂಟೆಗೆ ವಿತರಣೆ ಮಾಡುತ್ತೇವೆ.",
+      "rules": {
+        "script": 0.8,
+        "numbers": [
+          "6"
+        ],
+        "maxWords": 12
+      }
+    },
+    {
+      "id": "hi-delivery",
+      "lang": "hi",
+      "prompt": "शाम 6 बजे डिलीवरी की पुष्टि करें।",
+      "before": "डिलीवरी शाम ८ बजे होगी।",
+      "after": "डिलीवरी शाम ६ बजे होगी।",
+      "rules": {
+        "script": 0.8,
+        "numbers": [
+          "6"
+        ],
+        "maxWords": 12
+      }
+    }
+  ]
+}
